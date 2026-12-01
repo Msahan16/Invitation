@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { RotateCcw, Sparkles } from 'lucide-react';
+import React, { useCallback, useState, useEffect } from 'react';
+import { RotateCcw, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { EnvelopeCover } from './components/EnvelopeCover';
 import { FallingLeaves } from './components/FallingLeaves';
 import { FlowerFlushBurst } from './components/FlowerFlushBurst';
@@ -7,6 +7,11 @@ import { ScratchDateCard } from './components/ScratchDateCard';
 import { VenueMapSection } from './components/VenueMapSection';
 import { ContactSection } from './components/ContactSection';
 import { WaterDropDivider, WaterDropStep } from './components/WaterDropDivider';
+import {
+  playEnvelopeOpenSound,
+  playFlowerFlushSound,
+  unlockAudio,
+} from './utils/celebrationSound';
 
 const TOTAL_DROP_STEPS = 10;
 
@@ -83,6 +88,7 @@ export function App() {
   const [dropStep, setDropStep] = useState(0);
   const [leafBurstCount, setLeafBurstCount] = useState(0);
   const [flowerFlushCount, setFlowerFlushCount] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
   // Sequential one-by-one water-drop cascade right after the envelope opens
   useEffect(() => {
@@ -117,7 +123,11 @@ export function App() {
   const handleOpeningStart = useCallback(() => {
     setHasStartedOpen(true);
     setLeafBurstCount((c) => c + 1);
-  }, []);
+    if (soundEnabled) {
+      unlockAudio();
+      playEnvelopeOpenSound();
+    }
+  }, [soundEnabled]);
 
   const handleCloseCard = useCallback(() => {
     setHasStartedOpen(false);
@@ -128,7 +138,10 @@ export function App() {
   const handleDateRevealed = useCallback(() => {
     setLeafBurstCount((c) => c + 1);
     setFlowerFlushCount((c) => c + 1);
-  }, []);
+    if (soundEnabled) {
+      playFlowerFlushSound();
+    }
+  }, [soundEnabled]);
 
   return (
     <>
@@ -162,14 +175,17 @@ export function App() {
               maxWidth: 460,
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'flex-start',
+              justifyContent: 'flex-end',
               marginBottom: 10,
               padding: '0 4px',
             }}
           >
             <button
               type="button"
-              onClick={handleCloseCard}
+              onClick={() => {
+                unlockAudio();
+                setSoundEnabled((prev) => !prev);
+              }}
               className="btn-outline-gold"
               style={{
                 borderRadius: 9999,
@@ -182,8 +198,8 @@ export function App() {
                 cursor: 'pointer',
               }}
             >
-              <RotateCcw size={13} />
-              Close Card
+              {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              {soundEnabled ? 'Sound On' : 'Muted'}
             </button>
           </div>
 
@@ -471,6 +487,35 @@ export function App() {
               </footer>
             </WaterDropStep>
           </article>
+
+          {/* Bottom Centered Close Card Button */}
+          <div
+            style={{
+              marginTop: 22,
+              display: 'flex',
+              justifyContent: 'center',
+              width: '100%',
+            }}
+          >
+            <button
+              type="button"
+              onClick={handleCloseCard}
+              className="btn-outline-gold"
+              style={{
+                borderRadius: 9999,
+                padding: '9px 20px',
+                fontSize: 12.5,
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                cursor: 'pointer',
+              }}
+            >
+              <RotateCcw size={14} />
+              Close Card
+            </button>
+          </div>
         </main>
       )}
     </>

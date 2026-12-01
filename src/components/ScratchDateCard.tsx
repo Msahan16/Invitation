@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Calendar, Clock, RotateCcw } from 'lucide-react';
+import { unlockAudio } from '../utils/celebrationSound';
 
 interface ScratchDateCardProps {
   onRevealed: () => void;
@@ -348,6 +349,7 @@ export const ScratchDateCard: React.FC<ScratchDateCardProps> = ({ onRevealed }) 
             ref={canvasRef}
             onPointerDown={(e) => {
               if (isRevealed) return;
+              unlockAudio();
               e.currentTarget.setPointerCapture(e.pointerId);
               isDrawingRef.current = true;
               lastPointRef.current = null;
@@ -396,7 +398,10 @@ export const ScratchDateCard: React.FC<ScratchDateCardProps> = ({ onRevealed }) 
           <span>Rub heart to scratch ({scratchPct}%)</span>
           <button
             type="button"
-            onClick={triggerCompleteReveal}
+            onClick={() => {
+              unlockAudio();
+              triggerCompleteReveal();
+            }}
             style={{
               background: 'transparent',
               border: 'none',

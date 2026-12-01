@@ -11,7 +11,7 @@ interface LeafSpec {
   size: number;
   durationSec: number;
   delaySec: number;
-  variant: 'gold-leaf' | 'white-petal' | 'gold-blossom' | 'sparkle';
+  variant: 'gold-leaf' | 'white-petal' | 'sparkle';
   path: 'A' | 'B' | 'C';
   opacity: number;
 }
@@ -19,22 +19,22 @@ interface LeafSpec {
 const AMBIENT_LEAVES: LeafSpec[] = [
   { id: 1, leftPct: 6, size: 17, durationSec: 11.0, delaySec: -2, variant: 'gold-leaf', path: 'A', opacity: 0.78 },
   { id: 2, leftPct: 16, size: 14, durationSec: 12.6, delaySec: -7, variant: 'white-petal', path: 'B', opacity: 0.86 },
-  { id: 3, leftPct: 26, size: 16, durationSec: 10.4, delaySec: -4, variant: 'gold-blossom', path: 'C', opacity: 0.76 },
+  { id: 3, leftPct: 26, size: 15, durationSec: 10.4, delaySec: -4, variant: 'white-petal', path: 'C', opacity: 0.82 },
   { id: 4, leftPct: 37, size: 13, durationSec: 13.4, delaySec: -9, variant: 'white-petal', path: 'A', opacity: 0.84 },
   { id: 5, leftPct: 48, size: 18, durationSec: 11.5, delaySec: -1, variant: 'gold-leaf', path: 'B', opacity: 0.78 },
   { id: 6, leftPct: 58, size: 10, durationSec: 14.0, delaySec: -5, variant: 'sparkle', path: 'C', opacity: 0.68 },
   { id: 7, leftPct: 67, size: 15, durationSec: 10.8, delaySec: -8, variant: 'white-petal', path: 'A', opacity: 0.88 },
   { id: 8, leftPct: 76, size: 17, durationSec: 12.8, delaySec: -3, variant: 'gold-leaf', path: 'C', opacity: 0.75 },
-  { id: 9, leftPct: 85, size: 14, durationSec: 10.2, delaySec: -6, variant: 'gold-blossom', path: 'B', opacity: 0.8 },
+  { id: 9, leftPct: 85, size: 15, durationSec: 10.2, delaySec: -6, variant: 'gold-leaf', path: 'B', opacity: 0.76 },
   { id: 10, leftPct: 92, size: 15, durationSec: 12.0, delaySec: -10, variant: 'white-petal', path: 'A', opacity: 0.85 },
   { id: 11, leftPct: 22, size: 10, durationSec: 13.8, delaySec: -11, variant: 'sparkle', path: 'B', opacity: 0.64 },
-  { id: 12, leftPct: 72, size: 14, durationSec: 12.4, delaySec: -1.5, variant: 'gold-blossom', path: 'A', opacity: 0.76 },
+  { id: 12, leftPct: 72, size: 14, durationSec: 12.4, delaySec: -1.5, variant: 'white-petal', path: 'A', opacity: 0.84 },
 ];
 
 const BURST_LEAVES: LeafSpec[] = [
   { id: 101, leftPct: 12, size: 19, durationSec: 4.8, delaySec: 0, variant: 'gold-leaf', path: 'A', opacity: 0.9 },
   { id: 102, leftPct: 26, size: 16, durationSec: 5.2, delaySec: 0.12, variant: 'white-petal', path: 'B', opacity: 0.92 },
-  { id: 103, leftPct: 39, size: 17, durationSec: 5.0, delaySec: 0.2, variant: 'gold-blossom', path: 'C', opacity: 0.88 },
+  { id: 103, leftPct: 39, size: 17, durationSec: 5.0, delaySec: 0.2, variant: 'gold-leaf', path: 'C', opacity: 0.88 },
   { id: 104, leftPct: 52, size: 20, durationSec: 5.1, delaySec: 0.08, variant: 'gold-leaf', path: 'B', opacity: 0.9 },
   { id: 105, leftPct: 64, size: 16, durationSec: 5.4, delaySec: 0.25, variant: 'white-petal', path: 'A', opacity: 0.92 },
   { id: 106, leftPct: 77, size: 18, durationSec: 4.9, delaySec: 0.16, variant: 'gold-leaf', path: 'C', opacity: 0.88 },
@@ -83,20 +83,6 @@ function LeafShape({
           strokeOpacity="0.65"
         />
         <path d="M12 5 Q12.8 15 12 25" stroke="#E2C779" strokeWidth="0.7" strokeOpacity="0.6" />
-      </svg>
-    );
-  }
-
-  if (variant === 'gold-blossom') {
-    return (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 2 C14.5 6.5, 19.5 8, 22 12 C17.5 14, 16 19.5, 12 22 C9.5 17.5, 4.5 16, 2 12 C6.5 10, 8 4.5, 12 2 Z"
-          fill="#FFFBF0"
-          stroke="#C99E32"
-          strokeWidth="1"
-        />
-        <circle cx="12" cy="12" r="2.6" fill="#D9B44A" />
       </svg>
     );
   }
