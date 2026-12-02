@@ -1,4 +1,21 @@
 let sharedAudioCtx: AudioContext | null = null;
+const audioFiles = new Map<string, HTMLAudioElement>();
+
+function playAudioFile(path: string, fallback: () => void): void {
+  try {
+    let audio = audioFiles.get(path);
+    if (!audio) {
+      audio = new Audio(path);
+      audio.preload = 'auto';
+      audioFiles.set(path, audio);
+    }
+
+    audio.currentTime = 0;
+    void audio.play().catch(fallback);
+  } catch {
+    fallback();
+  }
+}
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -96,6 +113,10 @@ function playPetalWhoosh(ctx: AudioContext, startTime: number): void {
  * when the scratch card reveals the date and flowers bloom outward.
  */
 export function playFlowerFlushSound(): void {
+  playAudioFile('/Flowers%20Flush.mp3', playFlowerFlushSynth);
+}
+
+function playFlowerFlushSynth(): void {
   try {
     const ctx = getAudioContext();
     if (!ctx) return;
@@ -138,6 +159,10 @@ export function playFlowerFlushSound(): void {
  * Plays a soft 3-note welcoming chime when the envelope opens.
  */
 export function playEnvelopeOpenSound(): void {
+  playAudioFile('/Envlope%20Open.mp3', playEnvelopeOpenSynth);
+}
+
+function playEnvelopeOpenSynth(): void {
   try {
     const ctx = getAudioContext();
     if (!ctx) return;

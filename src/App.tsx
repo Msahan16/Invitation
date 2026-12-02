@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useEffect } from 'react';
-import { RotateCcw, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import { EnvelopeCover } from './components/EnvelopeCover';
 import { FallingLeaves } from './components/FallingLeaves';
 import { FlowerFlushBurst } from './components/FlowerFlushBurst';
@@ -88,7 +88,6 @@ export function App() {
   const [dropStep, setDropStep] = useState(0);
   const [leafBurstCount, setLeafBurstCount] = useState(0);
   const [flowerFlushCount, setFlowerFlushCount] = useState(0);
-  const [soundEnabled, setSoundEnabled] = useState(true);
 
   // Sequential one-by-one water-drop cascade right after the envelope opens
   useEffect(() => {
@@ -123,11 +122,9 @@ export function App() {
   const handleOpeningStart = useCallback(() => {
     setHasStartedOpen(true);
     setLeafBurstCount((c) => c + 1);
-    if (soundEnabled) {
-      unlockAudio();
-      playEnvelopeOpenSound();
-    }
-  }, [soundEnabled]);
+    unlockAudio();
+    playEnvelopeOpenSound();
+  }, []);
 
   const handleCloseCard = useCallback(() => {
     setHasStartedOpen(false);
@@ -138,10 +135,8 @@ export function App() {
   const handleDateRevealed = useCallback(() => {
     setLeafBurstCount((c) => c + 1);
     setFlowerFlushCount((c) => c + 1);
-    if (soundEnabled) {
-      playFlowerFlushSound();
-    }
-  }, [soundEnabled]);
+    playFlowerFlushSound();
+  }, []);
 
   return (
     <>
@@ -168,41 +163,6 @@ export function App() {
             alignItems: 'center',
           }}
         >
-          {/* Top Utility Bar */}
-          <div
-            style={{
-              width: '100%',
-              maxWidth: 460,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'flex-end',
-              marginBottom: 10,
-              padding: '0 4px',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                unlockAudio();
-                setSoundEnabled((prev) => !prev);
-              }}
-              className="btn-outline-gold"
-              style={{
-                borderRadius: 9999,
-                padding: '7px 13px',
-                fontSize: 12,
-                fontWeight: 600,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                cursor: 'pointer',
-              }}
-            >
-              {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
-              {soundEnabled ? 'Sound On' : 'Muted'}
-            </button>
-          </div>
-
           {/* Main Luxury Invitation Card */}
           <article
             className="luxury-paper"

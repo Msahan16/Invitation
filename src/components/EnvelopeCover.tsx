@@ -46,6 +46,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
     >
       {/* Full-Card Luxury Envelope that parts smoothly upward & downward */}
       <div
+        className="envelope-shell"
         role="button"
         tabIndex={0}
         aria-label="Tap the seal to open wedding invitation"
@@ -117,6 +118,30 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
               stroke="rgba(196, 158, 72, 0.35)"
               strokeWidth="1.2"
             />
+            <path
+              d="M1 311 L230 445 L459 311"
+              fill="none"
+              stroke="rgba(255,255,255,0.68)"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M1 417 L230 367 L459 417"
+              fill="none"
+              stroke="rgba(170,130,45,0.2)"
+              strokeWidth="1"
+            />
+            <path
+              d="M2 420 L230 371 L458 420"
+              fill="none"
+              stroke="rgba(255,255,255,0.62)"
+              strokeWidth="1"
+            />
+            <path
+              d="M2 777 L2 417 M458 777 L458 417"
+              fill="none"
+              stroke="rgba(255,255,255,0.52)"
+              strokeWidth="1"
+            />
           </svg>
 
           {/* Bottom Text Prompt */}
@@ -176,7 +201,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
               width: '100%',
               height: '100%',
               display: 'block',
-              filter: 'drop-shadow(0 10px 18px rgba(130, 98, 36, 0.16))',
+              filter: 'drop-shadow(0 12px 16px rgba(100, 72, 25, 0.2))',
             }}
           >
             <defs>
@@ -191,6 +216,12 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
               fill="url(#envTopFlap)"
               stroke="rgba(212, 175, 55, 0.45)"
               strokeWidth="1.4"
+            />
+            <path
+              d="M8 8 H452 V320 L243 396 Q230 401 217 396 L8 320 Z"
+              fill="none"
+              stroke="rgba(255,255,255,0.72)"
+              strokeWidth="1.1"
             />
           </svg>
 
