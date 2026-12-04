@@ -63,7 +63,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
           maxWidth: 460,
           height: 'min(94dvh, 780px)',
           minHeight: 580,
-          borderRadius: 28,
+          borderRadius: 6,
           overflow: 'hidden',
           border:
             stage === 'sealed'
@@ -96,16 +96,16 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
           >
             <defs>
               <linearGradient id="envSideLeft" x1="0%" y1="0%" x2="100%" y2="50%">
-                <stop offset="0%" stopColor="#FFFBF2" />
-                <stop offset="100%" stopColor="#F5E9CE" />
+                <stop offset="0%" stopColor="#F7EEDC" />
+                <stop offset="100%" stopColor="#E8D6B2" />
               </linearGradient>
               <linearGradient id="envSideRight" x1="100%" y1="0%" x2="0%" y2="50%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#F3E5C7" />
+                <stop offset="0%" stopColor="#FFF9EC" />
+                <stop offset="100%" stopColor="#E6D1A8" />
               </linearGradient>
               <linearGradient id="envBottom" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stopColor="#FFFDF8" />
-                <stop offset="100%" stopColor="#F6E9CE" />
+                <stop offset="0%" stopColor="#F8EFDC" />
+                <stop offset="100%" stopColor="#E9D7B3" />
               </linearGradient>
             </defs>
 
@@ -121,25 +121,25 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
             <path
               d="M1 311 L230 445 L459 311"
               fill="none"
-              stroke="rgba(255,255,255,0.68)"
-              strokeWidth="1.5"
+              stroke="rgba(255,249,230,0.72)"
+              strokeWidth="1.3"
             />
             <path
               d="M1 417 L230 367 L459 417"
               fill="none"
-              stroke="rgba(170,130,45,0.2)"
-              strokeWidth="1"
+              stroke="rgba(115,79,31,0.24)"
+              strokeWidth="1.2"
             />
             <path
               d="M2 420 L230 371 L458 420"
               fill="none"
-              stroke="rgba(255,255,255,0.62)"
+              stroke="rgba(255,250,231,0.58)"
               strokeWidth="1"
             />
             <path
               d="M2 777 L2 417 M458 777 L458 417"
               fill="none"
-              stroke="rgba(255,255,255,0.52)"
+              stroke="rgba(255,250,231,0.42)"
               strokeWidth="1"
             />
           </svg>
@@ -205,23 +205,35 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
             }}
           >
             <defs>
-              <linearGradient id="envTopFlap" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stopColor="#FFFDF8" />
-                <stop offset="72%" stopColor="#FAF1DE" />
-                <stop offset="100%" stopColor="#F2E4C6" />
+              <linearGradient id="envTopFlap" x1="0%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stopColor="#FFF9EB" />
+                <stop offset="55%" stopColor="#F6EBD4" />
+                <stop offset="100%" stopColor="#E7D2AA" />
               </linearGradient>
             </defs>
             <path
               d="M 0,0 L 460,0 L 460,326 L 244,404 Q 230,410 216,404 L 0,326 Z"
               fill="url(#envTopFlap)"
-              stroke="rgba(212, 175, 55, 0.45)"
-              strokeWidth="1.4"
+              stroke="rgba(142,105,49,0.33)"
+              strokeWidth="1.25"
             />
             <path
               d="M8 8 H452 V320 L243 396 Q230 401 217 396 L8 320 Z"
               fill="none"
-              stroke="rgba(255,255,255,0.72)"
+              stroke="rgba(255,250,235,0.68)"
               strokeWidth="1.1"
+            />
+            <path
+              d="M18 320 L230 395 L442 320"
+              fill="none"
+              stroke="rgba(125,77,51,0.2)"
+              strokeWidth="2.2"
+            />
+            <path
+              d="M18 317 L230 392 L442 317"
+              fill="none"
+              stroke="rgba(255,250,234,0.55)"
+              strokeWidth="1"
             />
           </svg>
 
@@ -240,7 +252,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
               style={{
                 margin: 0,
                 fontSize: 22,
-                color: '#A17A26',
+                color: '#84633A',
               }}
             >
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
@@ -248,7 +260,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
           </div>
         </div>
 
-        {/* Center Scalloped White-and-Gold Medallion Seal */}
+        {/* Center Pressed Burgundy Wax Seal */}
         <div
           className={`envelope-seal-medallion ${stage !== 'sealed' ? 'is-opening' : ''}`}
           style={{
@@ -262,74 +274,94 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            filter: 'drop-shadow(0 14px 26px rgba(120, 88, 28, 0.24))',
+            filter: 'drop-shadow(0 12px 14px rgba(91, 61, 17, 0.32))',
           }}
         >
           <svg viewBox="0 0 180 180" width="176" height="176" aria-hidden="true">
             <defs>
-              <radialGradient id="scallopPearl" cx="42%" cy="35%" r="65%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="68%" stopColor="#FAF4E7" />
-                <stop offset="100%" stopColor="#E9D8B4" />
+              <radialGradient id="waxBurgundy" cx="33%" cy="24%" r="78%">
+                <stop offset="0%" stopColor="#B85E52" />
+                <stop offset="32%" stopColor="#913E37" />
+                <stop offset="76%" stopColor="#702B29" />
+                <stop offset="100%" stopColor="#4F1D20" />
               </radialGradient>
-              <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F2DF9F" />
-                <stop offset="45%" stopColor="#C99E32" />
-                <stop offset="100%" stopColor="#8F6B1E" />
-              </linearGradient>
-              <radialGradient id="goldHeart3d" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#FFF7D6" />
-                <stop offset="35%" stopColor="#E3BF5A" />
-                <stop offset="78%" stopColor="#B88725" />
-                <stop offset="100%" stopColor="#7C5811" />
+              <radialGradient id="heartImprint" cx="35%" cy="20%" r="85%">
+                <stop offset="0%" stopColor="#C87868" />
+                <stop offset="68%" stopColor="#A65046" />
+                <stop offset="100%" stopColor="#79302D" />
               </radialGradient>
+              <filter id="waxTexture" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.72"
+                  numOctaves="2"
+                  seed="7"
+                  result="grain"
+                />
+                <feColorMatrix
+                  in="grain"
+                  type="saturate"
+                  values="0"
+                  result="monoGrain"
+                />
+                <feComponentTransfer in="monoGrain" result="softGrain">
+                  <feFuncA type="table" tableValues="0 0.1" />
+                </feComponentTransfer>
+                <feBlend in="SourceGraphic" in2="softGrain" mode="soft-light" />
+              </filter>
             </defs>
 
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle) => (
               <circle
                 key={angle}
-                cx={90 + 50 * Math.cos((angle * Math.PI) / 180)}
-                cy={90 + 50 * Math.sin((angle * Math.PI) / 180)}
-                r="29"
-                fill="url(#scallopPearl)"
-                stroke="#DFC996"
-                strokeWidth="1.2"
+                cx={90 + 49 * Math.cos((angle * Math.PI) / 180)}
+                cy={90 + 49 * Math.sin((angle * Math.PI) / 180)}
+                r="17"
+                fill="url(#waxBurgundy)"
+                filter="url(#waxTexture)"
               />
             ))}
 
-            <circle cx="90" cy="90" r="62" fill="url(#scallopPearl)" />
             <circle
               cx="90"
               cy="90"
-              r="54"
+              r="56"
+              fill="url(#waxBurgundy)"
+              stroke="#D18A78"
+              strokeOpacity="0.52"
+              strokeWidth="1.4"
+              filter="url(#waxTexture)"
+            />
+            <circle
+              cx="90"
+              cy="90"
+              r="45"
               fill="none"
-              stroke="url(#medallionGold)"
-              strokeWidth="1.2"
+              stroke="#4E1A1D"
+              strokeWidth="2"
+              strokeOpacity="0.42"
+            />
+            <circle
+              cx="90"
+              cy="90"
+              r="43"
+              fill="none"
+              stroke="#D99A87"
+              strokeWidth="1"
               strokeOpacity="0.65"
             />
-            <circle
-              cx="90"
-              cy="90"
-              r="46"
-              fill="none"
-              stroke="#C99E32"
-              strokeWidth="1.5"
-              strokeDasharray="3 4"
-              strokeOpacity="0.7"
-            />
-            <circle
-              cx="90"
-              cy="90"
-              r="34"
-              fill="#FFFDF8"
-              stroke="url(#medallionGold)"
-              strokeWidth="1.3"
+            <path
+              d="M90 112 C85 107 69 96 69 83 C69 75 75 70 81 70 C85 70 88 73 90 77 C92 73 95 70 99 70 C105 70 111 75 111 83 C111 96 95 107 90 112 Z"
+              fill="#431719"
+              opacity="0.48"
+              transform="translate(0 2)"
             />
             <path
-              d="M90 112 C86 108.5 67 95.5 67 82.8 C67 75 73 70 79.8 70 C84.5 70 88 72.8 90 76 C92 72.8 95.5 70 100.2 70 C107 70 113 75 113 82.8 C113 95.5 94 108.5 90 112 Z"
-              fill="url(#goldHeart3d)"
-              stroke="#FFF2C2"
-              strokeWidth="0.9"
+              d="M90 110 C85 105 69 94 69 81 C69 73 75 68 81 68 C85 68 88 71 90 75 C92 71 95 68 99 68 C105 68 111 73 111 81 C111 94 95 105 90 110 Z"
+              fill="url(#heartImprint)"
+              stroke="#D68A78"
+              strokeOpacity="0.56"
+              strokeWidth="1.2"
             />
           </svg>
         </div>
